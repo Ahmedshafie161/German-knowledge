@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noun World · German Knowledge</title>
+<link rel="stylesheet" href="noun-world.css?v=1">
+<script defer src="noun-world-data.js"></script>
+<script defer src="noun-world.js"></script>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div>
+      <a class="brand" href="gallery.html?kind=noun">German Knowledge</a>
+      <h1>Noun World</h1>
+    </div>
+    <nav aria-label="Study pages">
+      <a href="gallery.html?kind=noun">Noun gallery</a>
+      <a href="nouns.html">Flashcards</a>
+      <a href="listening.html">Listening</a>
+    </nav>
+  </header>
+
+  <section class="controls" aria-label="Find nouns">
+    <label class="search">Search nouns
+      <input id="search" type="search" placeholder="German or English" autocomplete="off">
+    </label>
+    <label>Article
+      <select id="article"><option value="">All articles</option><option>der</option><option>die</option><option>das</option><option value="other">Other forms</option></select>
+    </label>
+    <label>View
+      <select id="view"><option value="room">3D room</option><option value="grid">Flat grid</option></select>
+    </label>
+  </section>
+
+  <section class="experience" aria-label="Noun exhibits">
+    <div class="room-top">
+      <div>
+        <p class="room-number" id="roomNumber"></p>
+        <h2 id="roomTitle"></h2>
+      </div>
+      <p id="results" role="status"></p>
+    </div>
+    <div class="room-nav" id="roomNav">
+      <button type="button" id="previous" aria-label="Previous room">← Previous</button>
+      <label class="jump">Room <select id="roomSelect" aria-label="Jump to room"></select></label>
+      <button type="button" id="next" aria-label="Next room">Next →</button>
+    </div>
+    <div class="room" id="room">
+      <div class="floor" aria-hidden="true"></div>
+      <div class="walls" id="walls"></div>
+    </div>
+    <p class="empty" id="empty" hidden>No nouns match these filters.</p>
+  </section>
+  <p class="guidance">Select an illustration to see its meaning and hear the German. Use ← and → to move between rooms.</p>
+</main>
+<dialog id="detail" aria-labelledby="detailWord">
+  <div class="detail">
+    <form method="dialog"><button class="close" aria-label="Close noun">×</button></form>
+    <img id="detailImage" alt="">
+    <h2 id="detailWord" lang="de"></h2>
+    <p id="detailCue" dir="auto"></p>
+    <div class="detail-actions">
+      <button type="button" id="listen">▶ Listen</button>
+      <a id="practice" class="primary">Practise this noun →</a>
+    </div>
+    <p id="audioStatus" role="status"></p>
+  </div>
+</dialog>
+</body>
+</html>
