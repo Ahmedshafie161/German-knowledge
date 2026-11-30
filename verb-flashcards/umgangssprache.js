@@ -3,6 +3,7 @@ window.wortRegisterCard = function (card) {
   const [alternatives, own] = glossary?.[card.id] || [[], []];
   const details = document.createElement('details');
   details.className = 'wort-register';
+  details.hidden = !alternatives.length && !own.length;
   details.style.cssText = 'text-align:left;margin:12px 0;padding:9px 11px;border:1px solid #dce5df;border-radius:10px';
   const summary = document.createElement('summary');
   summary.textContent = 'Umgangssprache';
@@ -19,7 +20,7 @@ window.wortRegisterCard = function (card) {
   }
 
   details.addEventListener('toggle', () => {
-    if (!details.open || details.children.length > 1) return;
+    if (details.hidden || !details.open || details.children.length > 1) return;
     const content = document.createElement('div');
     content.lang = 'de';
     if (alternatives.length || own.length) {
@@ -47,12 +48,6 @@ window.wortRegisterCard = function (card) {
       license.textContent = 'CC BY-SA 4.0';
       credit.append('Wiktionary-Autorinnen und -Autoren · Auszug über Wiktextract · ', license);
       content.append(credit);
-    } else {
-      const note = document.createElement('p');
-      note.textContent = glossary
-        ? 'In den ausgewerteten Wörterbuchdaten ist keine umgangssprachliche Variante belegt.'
-        : 'Die Wörterbuchdaten konnten nicht geladen werden.';
-      content.append(note, source(card.kind === 'noun' ? card.word.replace(/^(der|die|das) /, '') : card.word.replace(/^sich /, '')));
     }
     details.append(content);
   });
