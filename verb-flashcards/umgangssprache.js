@@ -25,11 +25,11 @@ window.wortRegisterCard = function (card) {
     content.lang = 'de';
     if (alternatives.length || own.length) {
       const note = document.createElement('small');
-      note.textContent = 'Die Angaben gelten für die jeweils genannte Wörterbuchbedeutung.';
+      note.textContent = 'Die Angaben beziehen sich auf das Stichwort und gelten jeweils für die angegebene Wörterbuchbedeutung.';
       content.append(note);
       const list = document.createElement('ul');
       const items = [
-        ...own.map(([word, gloss, labels]) => [word, gloss, labels, word, true]),
+        ...own.map(([word, gloss, labels, entry]) => [word, gloss, labels, entry || word, true]),
         ...alternatives
       ];
       for (const [term, gloss, labels, entry, isOwn] of items) {
